@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Photon.Pun;
 using GorillaGameModes;
-using Fusion;
 using System.Collections;
 using UnityEngine;
 using System;
@@ -165,9 +164,6 @@ public class CustomGameManager : GorillaGameManager
         return NetworkController.PlayersWithModCount() >= GameConfig.REQUIRED_PLAYER_COUNT && StartButtonPressed;
     }
 
-    public override void OnSerializeRead(object newData) { Main.Log("Got new state " + (int)newData); HandleStateSwitch((GameStateEnum)newData); }
-    public override object OnSerializeWrite() { return CurrentState; }
-
     public override void OnSerializeWrite(PhotonStream stream, PhotonMessageInfo info)
     {
         if (!NetworkSystem.Instance.IsMasterClient)
@@ -189,8 +185,6 @@ public class CustomGameManager : GorillaGameManager
         }
         else Main.Log("Bad game state " + state, BepInEx.Logging.LogLevel.Warning);
     }
-
-    public override void AddFusionDataBehaviour(NetworkObject netObject) {/* netObject.AddBehaviour<TagGameModeData>(); */}
 
     public override void OnMasterClientSwitched(NetPlayer newMaster)
     {
